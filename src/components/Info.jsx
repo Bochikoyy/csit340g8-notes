@@ -19,3 +19,5 @@ function Info({ name }) {
 }
  
 export default Info
+
+
