@@ -20,7 +20,13 @@ app.get('/notes', async (req, res) => {
  })
 
  app.post('/notes', async (req, res) => {
-  const { title, body } = req.body
+  const title = req.body?.title?.trim()
+  const body = req.body?.body?.trim()
+
+  if(!title || !body) {
+    return res.status(400).json({ error: 'Title and body are required' })
+  }
+
   const { data, error } = await supabase
     .from('notes')
     .insert({ title, body })
@@ -38,7 +44,7 @@ app.delete('/notes/:id', async (req, res) => {
   if (error) {
     return res.status(500).json({ error: error.message })
   }   
-  res.status(204).json({ message: 'Note deleted successfully' })
+    res.status(204).end()
 })
  
 app.listen(3000, (error) => {
